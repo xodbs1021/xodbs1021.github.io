@@ -14,12 +14,12 @@
   "description": "공통 DB 인증, nginx 요청 검증, 되감기 주소와 엣지 하한, 녹화 결함 조사, 멀티 클라우드 전환, MediaMTX 기여를 만든 판단과 검증을 연결한 기술 글 모음.",
   "draft": false,
   "portfolio_edition": "2026-10-15-v2",
-  "lastmod": "2026-11-26T09:51:10+09:00"
+  "lastmod": "2026-12-02T00:53:19+09:00"
 }
 
 방송 파일을 만들었고 요청도 성공했는데, 브라우저가 인식한 재생 구간은 목록보다 **61.94초 짧았습니다.** 오류 수는 0이었습니다. 이 차이를 추적하며 성공 응답 다음에 무엇을 확인해야 하는지 배웠습니다. 파일의 시간축과 브라우저가 받아들인 구간을 대조해야 사용자가 놓친 장면을 찾을 수 있었습니다.
 
-저는 PokeClip의 미디어·인프라 구조와 서비스 간 계약을 정하고, 사용 중 발견한 결함을 MediaMTX의 공개 기여로 이어 왔습니다. SoftBank Hackathon 2026 예선 산출물 Shakedown에서는 배포·복구의 조건과 실험 범위를 정했고 구현과 실험 실행은 AI가 맡았습니다. 본선에서는 AWS와 GCP 사이 이전의 범위와 설계를 맡았습니다.
+저는 PokeClip의 미디어·인프라 구조와 서비스 간 계약을 정하고, 사용 중 발견한 결함을 MediaMTX의 공개 기여로 이어 왔습니다. SoftBank Hackathon 2026 예선 산출물 Shakedown에서는 배포·복구의 조건과 실험 범위를 정했고 구현과 실험 실행은 AI가 맡았습니다. 본선(11월 7–8일, 서울)에서는 AWS와 GCP 사이 이전의 범위와 설계를 맡았고, 팀은 최우수상(1등)을 받았습니다.
 
 이 모음은 PokeClip 35건과 MediaMTX 8건의 **기존 43사례**, 의존성 갱신·사용자별 SRT 제안·Shakedown을 다룬 **후속 8편**, 총 51편에서 시작했습니다. **10월 28일에 공통 DB 인증·개발 하네스·no-watch 종료 교착 3편을 더해 총 54편**으로 확장했습니다. 같은 날 nginx 요청 검증·Media 호스트 재시작·Live/DVR 분리 3편을 추가해 총 57편으로 확장했습니다. 11월 12일에 공유 DB 권한 글 1편을 나눠 썼고, **11월 26일에는 11월 1일부터 20일까지 공개한 PokeClip 16편·MediaMTX 1편·SoftBank Hackathon 본선 2편을 더해 총 77편**이 됐습니다. 기존 글의 기준일은 각 본문에 남기고, S3 발행·계정별 인증·인증서 watcher의 후속 상태를 갱신했습니다.
 
@@ -177,7 +177,7 @@
 
 ## 상태와 자료를 읽는 기준 {#source}
 
-MediaMTX의 릴리스 성과는 [v1.21.0](https://github.com/bluenviron/mediamtx/releases/tag/v1.21.0)의 #6154·#6155·#6182, [v1.21.1](https://github.com/bluenviron/mediamtx/releases/tag/v1.21.1)의 #6205, [v1.21.4](https://github.com/bluenviron/mediamtx/releases/tag/v1.21.4)(11월 15일)의 #6427·#6379로 6건입니다. 2026년 11월 25일 GitHub 확인 기준 [#6259](https://github.com/bluenviron/mediamtx/pull/6259)는 11월 18일 머지돼 v1.21.4보다 늦어 아직 어느 릴리스에도 없고, #6306·#6380은 열려 있습니다. #6206은 #6326이, #6261은 #6417이 다시 구현하면서 미병합으로 닫혔습니다. 10월 15일 판에서는 #6259·#6261·#6306을 열린 제안으로, 10월 28일 판에서는 #6261 미병합 종결과 #6427 병합을 확인했고, #6427의 릴리스 포함 여부는 확인하지 않았습니다. 이후 상태는 공개 PR의 이력에서 확인할 수 있습니다.
+MediaMTX의 릴리스 성과는 [v1.21.0](https://github.com/bluenviron/mediamtx/releases/tag/v1.21.0)의 #6154·#6155·#6182, [v1.21.1](https://github.com/bluenviron/mediamtx/releases/tag/v1.21.1)의 #6205, [v1.21.4](https://github.com/bluenviron/mediamtx/releases/tag/v1.21.4)(11월 15일)의 #6427·#6379로 6건입니다. 2026년 12월 2일 GitHub 확인 기준 [#6259](https://github.com/bluenviron/mediamtx/pull/6259)는 11월 18일 머지돼 v1.21.4보다 늦어 아직 어느 릴리스에도 없고, #6306·#6380은 열려 있습니다. #6206은 #6326이, #6261은 #6417이 다시 구현하면서 미병합으로 닫혔습니다. 10월 15일 판에서는 #6259·#6261·#6306을 열린 제안으로, 10월 28일 판에서는 #6261 미병합 종결과 #6427 병합을 확인했고, #6427의 릴리스 포함 여부는 확인하지 않았습니다. 이후 상태는 공개 PR의 이력에서 확인할 수 있습니다.
 
 **10월 15일 요약이 「준비 중」이라고 적은 PokeClip의 SRT 암호 전환은 그 시점에 이미 개발 서버의 읽기를 Secrets Manager로 옮긴 뒤였습니다.** 개발 서버의 Auth는 10월 6일 읽기를 전환했고 10월 22일 PG 사본과 이행 도구를 지웠으며, 운영 Terraform 정의는 처음부터 Auth의 SRT 암호 저장소를 Secrets Manager로 둡니다([SRT 암호 저장 위치 글](/posts/0-to-1/pokeclip-secret-storage-migration-plan/)). 방송 플랫폼 OAuth 토큰은 PG에 암호화해 둡니다. Shakedown에서 적용한 비밀 조회·주입 경로와는 프로젝트가 다릅니다.
 
@@ -192,7 +192,7 @@ MediaMTX의 릴리스 성과는 [v1.21.0](https://github.com/bluenviron/mediamtx
 - [MediaMTX v1.21.4 릴리스](https://github.com/bluenviron/mediamtx/releases/tag/v1.21.4) — bluenviron/mediamtx, GitHub. 2026년 11월 15일, #6427·#6379 포함.
 - [PR #6427 certloader: fix Close() hang when saving certificate fails](https://github.com/bluenviron/mediamtx/pull/6427) — 2026년 10월 27일(KST) 머지, v1.21.4 포함.
 - [PR #6379 http: log request bodies only for the content types logged in responses](https://github.com/bluenviron/mediamtx/pull/6379) — 2026년 11월 1일 머지, v1.21.4 포함.
-- [PR #6259 hooks: log the failure of every hook command](https://github.com/bluenviron/mediamtx/pull/6259) — 2026년 11월 18일(KST) 머지, 11월 25일 확인 기준 릴리스 전.
-- [PR #6306 srt: add srtPassphrase to users](https://github.com/bluenviron/mediamtx/pull/6306) · [PR #6380 hooks: route hook output to the server log](https://github.com/bluenviron/mediamtx/pull/6380) — 11월 25일 확인 기준 열림.
+- [PR #6259 hooks: log the failure of every hook command](https://github.com/bluenviron/mediamtx/pull/6259) — 2026년 11월 18일(KST) 머지, 12월 2일 확인 기준 릴리스 전.
+- [PR #6306 srt: add srtPassphrase to users](https://github.com/bluenviron/mediamtx/pull/6306) · [PR #6380 hooks: route hook output to the server log](https://github.com/bluenviron/mediamtx/pull/6380) — 12월 2일 확인 기준 열림.
 - [PR #6326 fix race condition during logger recreation (#6206)](https://github.com/bluenviron/mediamtx/pull/6326) · [PR #6417 fix routine leak in CertLoader (#6261)](https://github.com/bluenviron/mediamtx/pull/6417) — #6206과 #6261을 각각 다시 구현해 머지된 PR.
 - 각 사례의 PR·커밋·실측 조건은 연결한 글의 출처 절에 있습니다.
